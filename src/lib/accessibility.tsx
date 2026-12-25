@@ -6,6 +6,7 @@ interface AccessibilityContextValue {
   toggleHighContrast: () => void;
   toggleDyslexiaFont: () => void;
   toggleLargerText: () => void;
+  toggleReducedMotion: () => void;
 }
 
 const STORAGE_KEY = 'aurasafe_a11y_prefs_v1';
@@ -14,6 +15,7 @@ const defaultPrefs: AccessibilityPrefs = {
   highContrast: false,
   dyslexiaFont: false,
   largerText: false,
+  reducedMotion: false,
 };
 
 const AccessibilityContext = createContext<AccessibilityContextValue>({
@@ -21,6 +23,7 @@ const AccessibilityContext = createContext<AccessibilityContextValue>({
   toggleHighContrast: () => {},
   toggleDyslexiaFont: () => {},
   toggleLargerText: () => {},
+  toggleReducedMotion: () => {},
 });
 
 export function AccessibilityProvider({ children }: { children: React.ReactNode }) {
@@ -39,6 +42,7 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
     html.classList.toggle('a11y-high-contrast', prefs.highContrast);
     html.classList.toggle('a11y-dyslexia', prefs.dyslexiaFont);
     html.classList.toggle('a11y-large-text', prefs.largerText);
+    html.classList.toggle('a11y-reduced-motion', prefs.reducedMotion);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
@@ -53,6 +57,7 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
         toggleHighContrast: () => setPrefs((p) => ({ ...p, highContrast: !p.highContrast })),
         toggleDyslexiaFont: () => setPrefs((p) => ({ ...p, dyslexiaFont: !p.dyslexiaFont })),
         toggleLargerText: () => setPrefs((p) => ({ ...p, largerText: !p.largerText })),
+        toggleReducedMotion: () => setPrefs((p) => ({ ...p, reducedMotion: !p.reducedMotion })),
       }}
     >
       {children}

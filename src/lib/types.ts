@@ -61,6 +61,7 @@ export interface TranscriptEvent {
   id: string;
   sessionId: string;
   speaker: SpeakerRole;
+  persona?: PersonaId;
   text: string;
   sentiment: Sentiment;
   createdAt: string;
@@ -131,4 +132,5 @@ export interface AccessibilityPrefs {
   highContrast: boolean;
   dyslexiaFont: boolean;
   largerText: boolean;
+  reducedMotion: boolean;
 }

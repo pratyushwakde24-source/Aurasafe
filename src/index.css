@@ -173,6 +173,18 @@ html.a11y-high-contrast .text-slate-300 {
   }
 }
 
+html.a11y-reduced-motion .aura-ring-spin,
+html.a11y-reduced-motion .aura-ring-breathe,
+html.a11y-reduced-motion .sos-vignette-pulse,
+html.a11y-reduced-motion .animate-ping,
+html.a11y-reduced-motion .animate-pulse {
+  animation: none !important;
+}
+
+html.a11y-reduced-motion {
+  scroll-behavior: auto;
+}
+
 /* Leaflet dark polish */
 .leaflet-container {
   background: #080b10 !important;

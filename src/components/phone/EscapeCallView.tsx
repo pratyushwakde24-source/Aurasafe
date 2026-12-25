@@ -58,9 +58,17 @@ export function EscapeCallView({
 
   const historyRef = useRef<DialogueHistoryItem[]>([]);
   const silenceTimerRef = useRef<number | null>(null);
+  const callActiveRef = useRef(false);
   const stopSpeakRef = useRef<(() => void) | null>(null);
   const listenerRef = useRef<{ start: () => void; stop: () => void } | null>(null);
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
+
+  const clearSilenceTimer = () => {
+    if (silenceTimerRef.current !== null) {
+      window.clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -83,18 +91,23 @@ export function EscapeCallView({
 
   useEffect(() => {
     return () => {
+      callActiveRef.current = false;
       stopRingtone();
       stopSpeaking();
       stopSpeakRef.current?.();
+      stopSpeakRef.current = null;
       listenerRef.current?.stop();
-      if (silenceTimerRef.current) window.clearTimeout(silenceTimerRef.current);
+      listenerRef.current = null;
+      clearSilenceTimer();
     };
   }, []);
 
   const resetSilenceTimer = () => {
-    if (silenceTimerRef.current) window.clearTimeout(silenceTimerRef.current);
+    clearSilenceTimer();
+    if (!callActiveRef.current) return;
     silenceTimerRef.current = window.setTimeout(async () => {
-      if (phase !== 'connected') return;
+      silenceTimerRef.current = null;
+      if (!callActiveRef.current) return;
       try {
         const reply = await api.nextDialogue({
           persona,
@@ -102,6 +115,7 @@ export function EscapeCallView({
           userUtterance: '',
           isSilence: true,
         });
+        if (!callActiveRef.current) return;
         appendAiLine(reply.line, reply.quickReplies, reply.provider);
       } catch {
         // Ignore transient errors
@@ -110,20 +124,26 @@ export function EscapeCallView({
   };
 
   const appendAiLine = (line: string, replies?: string[], provider?: 'mock' | 'gemini') => {
+    if (!callActiveRef.current) return;
     setMessages((prev) => [...prev, { speaker: 'AI', text: line }]);
     historyRef.current = [...historyRef.current, { speaker: 'AI', text: line }];
     if (replies && replies.length > 0) setQuickReplies(replies);
     if (provider) setLastProvider(provider);
 
-    api.sendTranscript(sessionCode, 'AI', line).then(() => onTranscriptSent?.()).catch(() => {});
+    api
+      .sendTranscript(sessionCode, 'AI', line, persona)
+      .then(() => onTranscriptSent?.())
+      .catch(() => {});
 
     if (speakerOn) {
       stopSpeakRef.current?.();
       stopSpeakRef.current = speakAsPersona(line, persona, {
-        onStart: () => setAiSpeaking(true),
+        onStart: () => {
+          if (callActiveRef.current) setAiSpeaking(true);
+        },
         onEnd: () => {
           setAiSpeaking(false);
-          resetSilenceTimer();
+          if (callActiveRef.current) resetSilenceTimer();
         },
       });
     } else {
@@ -143,8 +163,9 @@ export function EscapeCallView({
       return;
     }
 
-    if (silenceTimerRef.current) window.clearTimeout(silenceTimerRef.current);
+    clearSilenceTimer();
     stopSpeakRef.current?.();
+    stopSpeakRef.current = null;
     setAiSpeaking(false);
 
     setMessages((prev) => [...prev, { speaker: 'USER', text: clean }]);
@@ -168,6 +189,7 @@ export function EscapeCallView({
         history: historyRef.current,
         userUtterance: clean,
       });
+      if (!callActiveRef.current) return;
       setAiThinking(false);
       appendAiLine(reply.line, reply.quickReplies, reply.provider);
       if (reply.shouldEscalate) {
@@ -180,6 +202,8 @@ export function EscapeCallView({
 
   const handleAnswer = async () => {
     stopRingtone();
+    clearSilenceTimer();
+    callActiveRef.current = true;
     triggerHapticPulse(35);
     setPhase('connected');
     api.sendEvent(sessionCode, 'CALL_STARTED', { persona: cfg.name }).catch(() => {});
@@ -212,6 +236,7 @@ export function EscapeCallView({
         history: [],
         userUtterance: '',
       });
+      if (!callActiveRef.current) return;
       setAiThinking(false);
       appendAiLine(opener.line, opener.quickReplies, opener.provider);
     } catch {
@@ -220,11 +245,16 @@ export function EscapeCallView({
   };
 
   const handleHangup = () => {
+    callActiveRef.current = false;
     stopRingtone();
     stopSpeaking();
     stopSpeakRef.current?.();
+    stopSpeakRef.current = null;
     listenerRef.current?.stop();
-    if (silenceTimerRef.current) window.clearTimeout(silenceTimerRef.current);
+    listenerRef.current = null;
+    clearSilenceTimer();
+    setAiSpeaking(false);
+    setAiThinking(false);
     api.sendEvent(sessionCode, 'CALL_ENDED', { durationSec: elapsedSec }).catch(() => {});
     onEndCall();
   };

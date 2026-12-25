@@ -188,6 +188,10 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
   };
 
   const handleEscalateAuthorities = async () => {
+    if (snapshot?.session.status === 'RESOLVED') {
+      notify('Session is already resolved.');
+      return;
+    }
     try {
       await api.escalateSession(code, 'Guardian reviewed dispatch card (simulation).');
       setShowDispatchModal(true);
@@ -241,15 +245,22 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
   }
 
   const { session, beacons, transcripts, events, evidence } = snapshot;
+  const isResolved = session.status === 'RESOLVED';
   const hasDistressed = transcripts.some((t) => t.sentiment === 'DISTRESSED');
   const hasUneasy = transcripts.some((t) => t.sentiment === 'UNEASY');
   const tier = deriveSafetyTier(session.status, hasDistressed, hasUneasy);
-  const isSosOverlay = session.status === 'SOS' || session.status === 'ESCALATED';
+  const isSosOverlay = !isResolved && (session.status === 'SOS' || session.status === 'ESCALATED');
   const latestBeacon = beacons[beacons.length - 1];
   const personaCfg = PERSONAS[session.persona] ?? PERSONAS.maya;
 
-  const tierColor =
-    tier === 'SOS' ? 'text-rose-400' : tier === 'UNEASY' ? 'text-amber-400' : 'text-emerald-400';
+  const tierLabel = isResolved ? 'RESOLVED' : tier;
+  const tierColor = isResolved
+    ? 'text-emerald-400'
+    : tier === 'SOS'
+    ? 'text-rose-400'
+    : tier === 'UNEASY'
+    ? 'text-amber-400'
+    : 'text-emerald-400';
 
   const durationFormatted = `${String(Math.floor(durationSec / 60)).padStart(2, '0')}:${String(
     durationSec % 60
@@ -287,7 +298,9 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
               <span>Simulation mode</span>
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-[-0.025em]">
-              {tier === 'SOS'
+              {isResolved
+                ? 'Session resolved'
+                : tier === 'SOS'
                 ? 'Active SOS alert'
                 : tier === 'UNEASY'
                 ? 'Elevated attention required'
@@ -352,12 +365,12 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
           <div className="px-5 py-4">
             <p className="text-[11px] text-slate-400">Safety tier</p>
             <div className={`mt-1.5 flex items-center gap-2 font-display text-lg font-semibold ${tierColor}`}>
-              {tier === 'SOS' ? (
+              {!isResolved && tier === 'SOS' ? (
                 <AlertTriangle className="w-4 h-4" />
               ) : (
                 <CheckCircle2 className="w-4 h-4" />
               )}
-              <span>{tier}</span>
+              <span>{tierLabel}</span>
             </div>
           </div>
 
@@ -427,8 +440,15 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
           <button
             type="button"
             data-testid="contact-authorities-btn"
+            disabled={isResolved}
+            aria-disabled={isResolved}
+            title={isResolved ? 'Unavailable for resolved sessions' : undefined}
             onClick={handleEscalateAuthorities}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white cursor-pointer transition-colors"
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              isResolved
+                ? 'bg-white/[0.06] border border-white/[0.08] text-slate-500 cursor-not-allowed'
+                : 'bg-rose-600 hover:bg-rose-500 text-white cursor-pointer'
+            }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
             Contact Authorities (Simulation)
@@ -497,7 +517,7 @@ export function GuardianDashboardPage({ code, onNavigate }: GuardianDashboardPag
                     <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
                       <span className="font-medium text-white">
                         {t.speaker === 'AI'
-                          ? personaCfg.name
+                          ? (t.persona ? PERSONAS[t.persona]?.name : undefined) ?? personaCfg.name
                           : t.speaker === 'AMBIENT'
                           ? 'Ambient Audio'
                           : 'User'}

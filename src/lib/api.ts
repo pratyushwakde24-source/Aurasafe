@@ -73,12 +73,17 @@ export const api = {
       body: JSON.stringify({ type, payload }),
     }),
 
-  sendTranscript: (code: string, speaker: 'USER' | 'AI' | 'AMBIENT', text: string) =>
+  sendTranscript: (
+    code: string,
+    speaker: 'USER' | 'AI' | 'AMBIENT',
+    text: string,
+    persona?: PersonaId
+  ) =>
     jsonFetch<{ transcript: TranscriptEvent; triggeredSos: boolean }>(
       `/api/session/${code}/transcript`,
       {
         method: 'POST',
-        body: JSON.stringify({ speaker, text }),
+        body: JSON.stringify({ speaker, text, ...(persona ? { persona } : {}) }),
       }
     ),
 

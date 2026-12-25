@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { AccessibilityProvider } from './lib/accessibility';
+import { AccessibilityProvider, useAccessibility } from './lib/accessibility';
 import { GuardianSession } from './lib/types';
 import { TopBar } from './components/TopBar';
 import { LandingPage } from './pages/LandingPage';
@@ -58,12 +58,19 @@ function RouterShell() {
   );
 }
 
+function MotionShell() {
+  const { prefs } = useAccessibility();
+  return (
+    <MotionConfig reducedMotion={prefs.reducedMotion ? 'always' : 'user'}>
+      <RouterShell />
+    </MotionConfig>
+  );
+}
+
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <AccessibilityProvider>
-        <RouterShell />
-      </AccessibilityProvider>
-    </MotionConfig>
+    <AccessibilityProvider>
+      <MotionShell />
+    </AccessibilityProvider>
   );
 }

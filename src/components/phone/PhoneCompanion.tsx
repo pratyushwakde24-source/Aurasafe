@@ -48,7 +48,13 @@ export function PhoneCompanion({
   onSessionChange,
   onNavigate,
 }: PhoneCompanionProps) {
-  const { prefs, toggleHighContrast, toggleDyslexiaFont, toggleLargerText } = useAccessibility();
+  const {
+    prefs,
+    toggleHighContrast,
+    toggleDyslexiaFont,
+    toggleLargerText,
+    toggleReducedMotion,
+  } = useAccessibility();
 
   const [session, setSession] = useState<GuardianSession | null>(null);
   const [contacts, setContacts] = useState<TrustedContact[]>([]);
@@ -456,6 +462,9 @@ export function PhoneCompanion({
                 <p className="text-[11px] text-white/30 font-mono-data mt-1">
                   {formatCountdown(sosElapsedSec)} · {session?.code}
                 </p>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-white/25 font-mono-data mt-2">
+                  Simulation only
+                </p>
               </div>
             </div>
 
@@ -656,6 +665,11 @@ export function PhoneCompanion({
                       label: 'Larger text scale',
                       checked: prefs.largerText,
                       onToggle: toggleLargerText,
+                    },
+                    {
+                      label: 'Reduced motion',
+                      checked: prefs.reducedMotion,
+                      onToggle: toggleReducedMotion,
                     },
                   ].map((item) => (
                     <button

@@ -26,6 +26,9 @@ export function deriveSafetyTier(
   hasDistressed: boolean,
   hasUneasy: boolean
 ): 'SAFE' | 'UNEASY' | 'SOS' {
+  if (status === 'RESOLVED') {
+    return 'SAFE';
+  }
   if (status === 'SOS' || status === 'ESCALATED' || hasDistressed) {
     return 'SOS';
   }

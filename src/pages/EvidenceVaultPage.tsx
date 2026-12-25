@@ -1,7 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Download, ShieldCheck, Play, Pause } from 'lucide-react';
 import { api } from '../lib/api';
+import { redactSensitiveText } from '../lib/ai/summarize';
 import { EvidenceItem } from '../lib/types';
+
+export function buildExportEvidencePayload(
+  item: EvidenceItem,
+  mode: 'full' | 'redacted'
+): EvidenceItem & { exportedMode: 'full' | 'redacted' } {
+  if (mode === 'redacted') {
+    const safeSummary = redactSensitiveText(item.redactedSummary || item.aiSummary);
+    const safeTranscript = redactSensitiveText(item.transcript);
+    const safeReason = redactSensitiveText(item.severityReason);
+    return {
+      ...item,
+      aiSummary: safeSummary,
+      redactedSummary: safeSummary,
+      transcript: safeTranscript,
+      severityReason: safeReason,
+      exportedMode: 'redacted',
+    };
+  }
+  return {
+    ...item,
+    exportedMode: 'full',
+  };
+}
 
 export function EvidenceVaultPage() {
   const [items, setItems] = useState<EvidenceItem[]>([]);
@@ -23,11 +47,12 @@ export function EvidenceVaultPage() {
   const selected = items.find((i) => i.id === selectedId) ?? items[0] ?? null;
 
   const handleExportJson = (item: EvidenceItem) => {
-    const blob = new Blob([JSON.stringify(item, null, 2)], { type: 'application/json' });
+    const payload = buildExportEvidencePayload(item, viewMode);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `aurasafe-evidence-${item.sessionCode}-${item.id}.json`;
+    a.download = `aurasafe-evidence-${item.sessionCode}-${item.id}-${viewMode}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -85,7 +110,9 @@ export function EvidenceVaultPage() {
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
-                    {item.aiSummary}
+                    {viewMode === 'redacted'
+                      ? redactSensitiveText(item.redactedSummary || item.aiSummary)
+                      : item.aiSummary}
                   </p>
                   <p className="mt-2.5 text-[11px] text-slate-500 font-mono-data">
                     {new Date(item.createdAt).toLocaleString()} · {item.audioDurationSec}s
@@ -187,7 +214,9 @@ export function EvidenceVaultPage() {
                     : 'Incident narrative'}
                 </h3>
                 <p className="text-sm text-slate-100 leading-[1.7] max-w-[68ch]">
-                  {viewMode === 'redacted' ? selected.redactedSummary : selected.aiSummary}
+                  {viewMode === 'redacted'
+                    ? redactSensitiveText(selected.redactedSummary || selected.aiSummary)
+                    : selected.aiSummary}
                 </p>
               </div>
 
@@ -228,9 +257,15 @@ export function EvidenceVaultPage() {
 
               {/* Transcript log */}
               <div className="space-y-2">
-                <h3 className="text-xs font-medium text-slate-400">Captured transcript</h3>
+                <h3 className="text-xs font-medium text-slate-400">
+                  {viewMode === 'redacted'
+                    ? 'Captured transcript (redacted)'
+                    : 'Captured transcript'}
+                </h3>
                 <pre className="text-xs font-mono-data text-slate-300 whitespace-pre-wrap leading-relaxed bg-black/40 border border-white/[0.07] rounded-lg p-4 max-h-64 overflow-y-auto thin-scroll">
-                  {selected.transcript}
+                  {viewMode === 'redacted'
+                    ? redactSensitiveText(selected.transcript)
+                    : selected.transcript}
                 </pre>
               </div>
 

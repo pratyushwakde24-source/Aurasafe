@@ -98,6 +98,7 @@ export function createSeedData(): DatabaseSchema {
       id: 'trn_seed_1',
       sessionId: pastSessionId,
       speaker: 'AI',
+      persona: 'maya',
       text: "Hey! Finally got through—are you still out? I literally just noticed the porch light went out. Where are you right now?",
       sentiment: 'CALM',
       createdAt: new Date(now - 1000 * 60 * 60 * 26 + 30000).toISOString(),
@@ -114,6 +115,7 @@ export function createSeedData(): DatabaseSchema {
       id: 'trn_seed_3',
       sessionId: pastSessionId,
       speaker: 'AI',
+      persona: 'maya',
       text: "Okay, I'm grabbing my keys right now—keep talking to me. Stay on the sidewalk where it's bright.",
       sentiment: 'CALM',
       createdAt: new Date(now - 1000 * 60 * 60 * 26 + 85000).toISOString(),
@@ -432,7 +434,12 @@ export function addBeacon(
 
 export function addTranscript(
   code: string,
-  input: { speaker: 'USER' | 'AI' | 'AMBIENT'; text: string; sentiment: 'CALM' | 'UNEASY' | 'DISTRESSED' }
+  input: {
+    speaker: 'USER' | 'AI' | 'AMBIENT';
+    persona?: PersonaId;
+    text: string;
+    sentiment: 'CALM' | 'UNEASY' | 'DISTRESSED';
+  }
 ): TranscriptEvent {
   const db = loadDb();
   const session = getSessionByCode(code);
@@ -441,6 +448,7 @@ export function addTranscript(
     id: makeId('trn'),
     sessionId: session.id,
     speaker: input.speaker,
+    ...(input.persona ? { persona: input.persona } : {}),
     text: input.text.trim(),
     sentiment: input.sentiment,
     createdAt: new Date().toISOString(),

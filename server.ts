@@ -33,6 +33,14 @@ export function createApp() {
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
+  // Favicon route to prevent browser /favicon.ico 404 noise
+  app.get('/favicon.ico', (_req, res) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#080B10"/><path d="M16 6l8 3.5v6.2c0 5-3.4 9.1-8 10.3-4.6-1.2-8-5.3-8-10.3V9.5L16 6z" fill="none" stroke="#E11D48" stroke-width="2.2"/><circle cx="16" cy="15.5" r="2.5" fill="#F43F5E"/></svg>`;
+    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(svg);
+  });
+
   // Config & mode
   app.get('/api/config', (_req, res) => {
     res.json({
@@ -168,7 +176,7 @@ export function createApp() {
 
   // Transcript line with auto sentiment + code-phrase detection
   app.post('/api/session/:code/transcript', (req, res) => {
-    const { speaker, text } = req.body ?? {};
+    const { speaker, persona, text } = req.body ?? {};
     if (!text || typeof text !== 'string') {
       res.status(400).json({ error: 'text is required.' });
       return;
@@ -179,9 +187,16 @@ export function createApp() {
       return;
     }
     const role = speaker === 'AI' || speaker === 'AMBIENT' ? speaker : 'USER';
+    const validPersona: PersonaId | undefined =
+      persona === 'linda' || persona === 'alex' || persona === 'maya'
+        ? persona
+        : role === 'AI'
+        ? session.persona
+        : undefined;
     const result = classifySentiment(text);
     const entry = addTranscript(req.params.code, {
       speaker: role,
+      persona: validPersona,
       text,
       sentiment: result.sentiment,
     });
@@ -191,24 +206,24 @@ export function createApp() {
     if (role !== 'AI') {
       const phraseMatched = containsCodePhrase(text, session.codePhrase);
       if (phraseMatched || result.sentiment === 'DISTRESSED') {
-        const ev = addSafetyEvent(
-          req.params.code,
-          phraseMatched ? 'CODE_PHRASE' : 'SOS_TRIGGER',
-          {
-            reason: phraseMatched ? 'code_phrase' : 'distress_keyword',
-            phrase: phraseMatched ? session.codePhrase : result.matchedTerms.join(', '),
+        if (phraseMatched) {
+          const ev = addSafetyEvent(req.params.code, 'CODE_PHRASE', {
+            reason: 'code_phrase',
+            phrase: session.codePhrase,
             text,
             speaker: role,
-          }
-        );
-        broadcastToSession(req.params.code, 'event', ev);
+          });
+          broadcastToSession(req.params.code, 'event', ev);
+        }
 
         if (session.status !== 'SOS' && session.status !== 'ESCALATED' && session.status !== 'RESOLVED') {
           const updated = updateSessionStatus(req.params.code, 'SOS');
           broadcastToSession(req.params.code, 'session', updated);
           const sosEv = addSafetyEvent(req.params.code, 'SOS_TRIGGER', {
             reason: phraseMatched ? 'code_phrase' : 'distress_keyword',
+            phrase: phraseMatched ? session.codePhrase : result.matchedTerms.join(', '),
             text,
+            speaker: role,
           });
           broadcastToSession(req.params.code, 'event', sosEv);
           triggeredSos = true;
@@ -273,7 +288,7 @@ export function createApp() {
     }
   });
 
-  // Trigger SOS
+  // Trigger SOS (validates state transitions and deduplicates rapid triggers)
   app.post('/api/session/:code/sos', (req, res) => {
     const { reason, detail } = req.body ?? {};
     const session = getSessionByCode(req.params.code);
@@ -281,12 +296,30 @@ export function createApp() {
       res.status(404).json({ error: 'Session not found.' });
       return;
     }
+    if (session.status === 'RESOLVED') {
+      res.status(409).json({
+        error: 'Invalid session status transition: RESOLVED -> SOS. Start a new session for a new incident.',
+      });
+      return;
+    }
     try {
-      const updated =
-        session.status === 'RESOLVED'
-          ? (updateSessionStatus(req.params.code, 'ACTIVE'), updateSessionStatus(req.params.code, 'SOS'))
-          : updateSessionStatus(req.params.code, 'SOS');
       const snapshot = getSnapshotByCode(req.params.code)!;
+      const nowMs = Date.now();
+      const recentSos = [...snapshot.events]
+        .reverse()
+        .find(
+          (e) =>
+            e.type === 'SOS_TRIGGER' &&
+            nowMs - new Date(e.createdAt).getTime() < 10_000
+        );
+
+      const wasActiveSos = session.status === 'SOS' || session.status === 'ESCALATED';
+      if (wasActiveSos && recentSos) {
+        res.json({ session, event: recentSos, deduplicated: true });
+        return;
+      }
+
+      const updated = wasActiveSos ? session : updateSessionStatus(req.params.code, 'SOS');
       const latestBeacon = snapshot.beacons[snapshot.beacons.length - 1];
       const event = addSafetyEvent(req.params.code, 'SOS_TRIGGER', {
         reason: reason || 'manual_button',
@@ -294,9 +327,11 @@ export function createApp() {
         landmark: latestBeacon?.landmark,
         simulation: true,
       });
-      broadcastToSession(req.params.code, 'session', updated);
+      if (!wasActiveSos) {
+        broadcastToSession(req.params.code, 'session', updated);
+      }
       broadcastToSession(req.params.code, 'event', event);
-      res.json({ session: updated, event });
+      res.json({ session: updated, event, deduplicated: false });
     } catch (err) {
       res.status(400).json({ error: (err as Error).message });
     }
@@ -308,6 +343,12 @@ export function createApp() {
     const session = getSessionByCode(req.params.code);
     if (!session) {
       res.status(404).json({ error: 'Session not found.' });
+      return;
+    }
+    if (session.status === 'RESOLVED') {
+      res.status(409).json({
+        error: 'Invalid session status transition: RESOLVED -> ESCALATED. Cannot escalate a resolved session.',
+      });
       return;
     }
     try {

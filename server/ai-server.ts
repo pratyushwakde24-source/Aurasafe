@@ -11,6 +11,36 @@ import { PERSONAS } from '../src/lib/ai/personas';
 import { DialogueOutputSchema, nextLineMock } from '../src/lib/ai/dialogue';
 import { buildMockSummary, redactSensitiveText, SummaryResult } from '../src/lib/ai/summarize';
 
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_GEMINI_TIMEOUT_MS = 15_000;
+
+function getGeminiTimeoutMs(): number {
+  const raw = Number(process.env.GEMINI_TIMEOUT_MS);
+  return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_GEMINI_TIMEOUT_MS;
+}
+
+async function withTimeout<T>(
+  fn: (signal: AbortSignal) => Promise<T>,
+  timeoutMs: number = getGeminiTimeoutMs()
+): Promise<T> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error(`Gemini request timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+  const fnPromise = fn(controller.signal);
+  // Prevent unhandled rejections if the request settles after timing out.
+  fnPromise.catch(() => {});
+  try {
+    return await Promise.race([fnPromise, timeoutPromise]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 function getProviderMode(): 'gemini' | 'mock' {
   const forced = (process.env.DEMO_MODE || '').toLowerCase();
   if (forced === 'mock') return 'mock';
@@ -66,32 +96,37 @@ export async function generateDialogueReply(params: {
 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: prompt,
-        system_instruction: cfg.systemPrompt,
-        store: false,
-        generation_config: { thinking_level: 'minimal' },
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              line: { type: 'string', description: 'Short spoken reply on the phone call.' },
-              emotionalTone: {
-                type: 'string',
-                enum: ['warm', 'urgent', 'protective', 'reassuring', 'calm'],
-              },
-              shouldEscalate: {
-                type: 'boolean',
-                description: 'True only if caller expresses acute danger or distress.',
+      const interaction = await withTimeout((signal) =>
+        ai.interactions.create(
+          {
+            model: GEMINI_MODEL,
+            input: prompt,
+            system_instruction: cfg.systemPrompt,
+            store: false,
+            generation_config: { thinking_level: 'minimal' },
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: {
+                type: 'object',
+                properties: {
+                  line: { type: 'string', description: 'Short spoken reply on the phone call.' },
+                  emotionalTone: {
+                    type: 'string',
+                    enum: ['warm', 'urgent', 'protective', 'reassuring', 'calm'],
+                  },
+                  shouldEscalate: {
+                    type: 'boolean',
+                    description: 'True only if caller expresses acute danger or distress.',
+                  },
+                },
+                required: ['line', 'emotionalTone', 'shouldEscalate'],
               },
             },
-            required: ['line', 'emotionalTone', 'shouldEscalate'],
           },
-        },
-      });
+          { signal }
+        )
+      );
 
       const raw = interaction.output_text?.trim();
       if (!raw) throw new Error('Empty Gemini response');
@@ -139,27 +174,32 @@ export async function generateIncidentSummary(params: {
   const lastLandmark = params.beacons[params.beacons.length - 1]?.landmark || 'Unknown location';
 
   try {
-    const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
-      input: `Session ${params.sessionCode}. Last landmark: ${lastLandmark}.\n\nEvents:\n${eventText}\n\nTranscript:\n${transcriptText}`,
-      system_instruction:
-        'Summarize this personal safety session clearly in 3-4 concise factual sentences covering who, what, where, and timeline. Provide a severity score 1-10 and brief reasoning.',
-      store: false,
-      generation_config: { thinking_level: 'low' },
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: {
-          type: 'object',
-          properties: {
-            aiSummary: { type: 'string' },
-            severityScore: { type: 'integer' },
-            severityReason: { type: 'string' },
+    const interaction = await withTimeout((signal) =>
+      ai.interactions.create(
+        {
+          model: GEMINI_MODEL,
+          input: `Session ${params.sessionCode}. Last landmark: ${lastLandmark}.\n\nEvents:\n${eventText}\n\nTranscript:\n${transcriptText}`,
+          system_instruction:
+            'Summarize this personal safety session clearly in 3-4 concise factual sentences covering who, what, where, and timeline. Provide a severity score 1-10 and brief reasoning.',
+          store: false,
+          generation_config: { thinking_level: 'low' },
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: {
+              type: 'object',
+              properties: {
+                aiSummary: { type: 'string' },
+                severityScore: { type: 'integer' },
+                severityReason: { type: 'string' },
+              },
+              required: ['aiSummary', 'severityScore', 'severityReason'],
+            },
           },
-          required: ['aiSummary', 'severityScore', 'severityReason'],
         },
-      },
-    });
+        { signal }
+      )
+    );
 
     const raw = interaction.output_text?.trim();
     if (!raw) return mockResult;
