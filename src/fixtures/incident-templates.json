@@ -1,0 +1,36 @@
+{
+  "knownNamesToRedact": [
+    "Maya",
+    "Linda",
+    "Alex",
+    "Priya",
+    "Jordan",
+    "Elena",
+    "Sam",
+    "Marcus",
+    "Chloe",
+    "Devon"
+  ],
+  "knownPlacesToRedact": [
+    "Riverside Library South Entrance",
+    "Riverside Library",
+    "Riverside Campus",
+    "West Parking Garage Entry",
+    "West Parking Garage",
+    "Pine Hall Main Lobby",
+    "Willow Hall Side Entry",
+    "Willow Hall",
+    "Bancroft Crosswalk",
+    "Oakview Apartments",
+    "Telegraph Footpath",
+    "Memorial Steps",
+    "North Quad",
+    "Student Union",
+    "Science Hall"
+  ],
+  "severityGuidance": {
+    "low": "Routine preventive check-in completed without acute indicators of threat.",
+    "moderate": "Elevated situational discomfort detected; user remained connected to escape companion and reached a lit corridor.",
+    "high": "Active distress language or silent SOS trigger occurred. Evidence capture preserved and guardians alerted immediately."
+  }
+}

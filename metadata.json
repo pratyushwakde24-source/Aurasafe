@@ -1,0 +1,6 @@
+{
+  "name": "AuraSafe",
+  "description": "Discreet AI safety companion with dynamic escape calls, stealth calculator camouflage, ambient code-phrase detection, live guardian telemetry, and tamper-evident evidence vault.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

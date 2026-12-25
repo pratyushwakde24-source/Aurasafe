@@ -1,0 +1,345 @@
+{
+  "contacts": [
+    {
+      "id": "contact_maya",
+      "name": "Maya Patel",
+      "relation": "Roommate",
+      "avatarColor": "#F43F5E",
+      "avatarUrl": "/src/assets/images/avatar_maya_1798142864494.jpg"
+    },
+    {
+      "id": "contact_linda",
+      "name": "Linda Chen",
+      "relation": "Mom",
+      "avatarColor": "#8B5CF6",
+      "avatarUrl": "/src/assets/images/avatar_linda_1798142865839.jpg"
+    },
+    {
+      "id": "contact_alex",
+      "name": "Alex Rivera",
+      "relation": "Partner",
+      "avatarColor": "#22D3EE",
+      "avatarUrl": "/src/assets/images/avatar_alex_1798142866060.jpg"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess_seeded_01",
+      "code": "AUR429",
+      "status": "RESOLVED",
+      "persona": "maya",
+      "stealthMode": false,
+      "codePhrase": "I forgot my umbrella",
+      "activeViewers": [
+        {
+          "id": "contact_maya",
+          "name": "Maya Patel",
+          "color": "#F43F5E",
+          "joinedAt": "2026-12-24T04:24:54.810Z"
+        }
+      ],
+      "createdAt": "2026-12-24T04:24:54.810Z",
+      "endedAt": "2026-12-24T04:40:54.810Z"
+    },
+    {
+      "id": "sess_b68268b1ec87",
+      "code": "A9US2D",
+      "status": "RESOLVED",
+      "persona": "maya",
+      "stealthMode": false,
+      "codePhrase": "I forgot my umbrella",
+      "activeViewers": [],
+      "createdAt": "2026-12-25T06:24:54.841Z",
+      "endedAt": "2026-12-25T06:24:54.848Z"
+    }
+  ],
+  "beacons": [
+    {
+      "id": "bcn_seed_0",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8719,
+      "lon": -122.2595,
+      "accuracy": 8,
+      "batteryPct": 68,
+      "landmark": "Riverside Library South Entrance",
+      "createdAt": "2026-12-24T04:24:54.810Z"
+    },
+    {
+      "id": "bcn_seed_1",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8717,
+      "lon": -122.2592,
+      "accuracy": 9,
+      "batteryPct": 67,
+      "landmark": "Memorial Steps",
+      "createdAt": "2026-12-24T04:26:24.810Z"
+    },
+    {
+      "id": "bcn_seed_2",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8715,
+      "lon": -122.2589,
+      "accuracy": 10,
+      "batteryPct": 66,
+      "landmark": "North Quad Lamp 04",
+      "createdAt": "2026-12-24T04:27:54.810Z"
+    },
+    {
+      "id": "bcn_seed_3",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8713,
+      "lon": -122.2586,
+      "accuracy": 11,
+      "batteryPct": 65,
+      "landmark": "Main Quad Walkway",
+      "createdAt": "2026-12-24T04:29:24.810Z"
+    },
+    {
+      "id": "bcn_seed_4",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8711,
+      "lon": -122.2584,
+      "accuracy": 8,
+      "batteryPct": 64,
+      "landmark": "Fountain Plaza",
+      "createdAt": "2026-12-24T04:30:54.810Z"
+    },
+    {
+      "id": "bcn_seed_5",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8709,
+      "lon": -122.2582,
+      "accuracy": 9,
+      "batteryPct": 63,
+      "landmark": "Elm Courtyard",
+      "createdAt": "2026-12-24T04:32:24.810Z"
+    },
+    {
+      "id": "bcn_seed_6",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8707,
+      "lon": -122.258,
+      "accuracy": 10,
+      "batteryPct": 62,
+      "landmark": "Humanities Arch",
+      "createdAt": "2026-12-24T04:33:54.810Z"
+    },
+    {
+      "id": "bcn_seed_7",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8705,
+      "lon": -122.2579,
+      "accuracy": 11,
+      "batteryPct": 61,
+      "landmark": "Campanile Esplanade",
+      "createdAt": "2026-12-24T04:35:24.810Z"
+    },
+    {
+      "id": "bcn_seed_8",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8703,
+      "lon": -122.2578,
+      "accuracy": 8,
+      "batteryPct": 60,
+      "landmark": "Sather Promenade",
+      "createdAt": "2026-12-24T04:36:54.810Z"
+    },
+    {
+      "id": "bcn_seed_9",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8701,
+      "lon": -122.2577,
+      "accuracy": 9,
+      "batteryPct": 59,
+      "landmark": "Student Union Terrace",
+      "createdAt": "2026-12-24T04:38:24.810Z"
+    },
+    {
+      "id": "bcn_seed_10",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8699,
+      "lon": -122.2578,
+      "accuracy": 10,
+      "batteryPct": 58,
+      "landmark": "Cafe Bridge",
+      "createdAt": "2026-12-24T04:39:54.810Z"
+    },
+    {
+      "id": "bcn_seed_11",
+      "sessionId": "sess_seeded_01",
+      "lat": 37.8697,
+      "lon": -122.258,
+      "accuracy": 11,
+      "batteryPct": 57,
+      "landmark": "Lower Plaza Gate",
+      "createdAt": "2026-12-24T04:41:24.810Z"
+    },
+    {
+      "id": "bcn_98b3bdd8f049",
+      "sessionId": "sess_b68268b1ec87",
+      "lat": 37.8719,
+      "lon": -122.2595,
+      "accuracy": 9,
+      "batteryPct": 86,
+      "landmark": "Riverside Library South Entrance",
+      "createdAt": "2026-12-25T06:24:54.841Z"
+    },
+    {
+      "id": "bcn_017203d08b3f",
+      "sessionId": "sess_b68268b1ec87",
+      "lat": 37.8712,
+      "lon": -122.2588,
+      "accuracy": 10,
+      "batteryPct": 79,
+      "landmark": "Main Quad Walkway",
+      "createdAt": "2026-12-25T06:24:54.845Z"
+    }
+  ],
+  "transcripts": [
+    {
+      "id": "trn_seed_1",
+      "sessionId": "sess_seeded_01",
+      "speaker": "AI",
+      "text": "Hey! Finally got through—are you still out? I literally just noticed the porch light went out. Where are you right now?",
+      "sentiment": "CALM",
+      "createdAt": "2026-12-24T04:25:24.810Z"
+    },
+    {
+      "id": "trn_seed_2",
+      "sessionId": "sess_seeded_01",
+      "speaker": "USER",
+      "text": "Walking back from Riverside Library South Entrance and the path near the garage feels weird tonight.",
+      "sentiment": "UNEASY",
+      "createdAt": "2026-12-24T04:25:59.810Z"
+    },
+    {
+      "id": "trn_seed_3",
+      "sessionId": "sess_seeded_01",
+      "speaker": "AI",
+      "text": "Okay, I'm grabbing my keys right now—keep talking to me. Stay on the sidewalk where it's bright.",
+      "sentiment": "CALM",
+      "createdAt": "2026-12-24T04:26:19.810Z"
+    },
+    {
+      "id": "trn_seed_4",
+      "sessionId": "sess_seeded_01",
+      "speaker": "AMBIENT",
+      "text": "I forgot my umbrella — someone near West Parking Garage is walking right behind me.",
+      "sentiment": "DISTRESSED",
+      "createdAt": "2026-12-24T04:27:04.810Z"
+    },
+    {
+      "id": "trn_seed_5",
+      "sessionId": "sess_seeded_01",
+      "speaker": "USER",
+      "text": "Okay I just got into Pine Hall Main Lobby and the door locked behind me. Safe now.",
+      "sentiment": "CALM",
+      "createdAt": "2026-12-24T04:30:14.810Z"
+    },
+    {
+      "id": "trn_525c72383c1d",
+      "sessionId": "sess_b68268b1ec87",
+      "speaker": "USER",
+      "text": "Someone is behind me",
+      "sentiment": "DISTRESSED",
+      "createdAt": "2026-12-25T06:24:54.846Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_seed_1",
+      "sessionId": "sess_seeded_01",
+      "type": "SESSION_STARTED",
+      "payload": {
+        "source": "phone_companion",
+        "persona": "maya"
+      },
+      "createdAt": "2026-12-24T04:24:54.810Z"
+    },
+    {
+      "id": "evt_seed_2",
+      "sessionId": "sess_seeded_01",
+      "type": "GUARDIAN_NOTIFIED",
+      "payload": {
+        "contacts": [
+          "Maya Patel",
+          "Linda Chen"
+        ],
+        "simulation": true
+      },
+      "createdAt": "2026-12-24T04:25:09.810Z"
+    },
+    {
+      "id": "evt_seed_3",
+      "sessionId": "sess_seeded_01",
+      "type": "CODE_PHRASE",
+      "payload": {
+        "phrase": "I forgot my umbrella",
+        "speaker": "AMBIENT"
+      },
+      "createdAt": "2026-12-24T04:27:04.810Z"
+    },
+    {
+      "id": "evt_seed_4",
+      "sessionId": "sess_seeded_01",
+      "type": "SOS_TRIGGER",
+      "payload": {
+        "reason": "code_phrase",
+        "landmark": "West Parking Garage"
+      },
+      "createdAt": "2026-12-24T04:27:06.810Z"
+    },
+    {
+      "id": "evt_seed_5",
+      "sessionId": "sess_seeded_01",
+      "type": "SESSION_RESOLVED",
+      "payload": {
+        "note": "User confirmed locked inside Pine Hall Main Lobby."
+      },
+      "createdAt": "2026-12-24T04:40:54.810Z"
+    },
+    {
+      "id": "evt_c62f31a00fb6",
+      "sessionId": "sess_b68268b1ec87",
+      "type": "SESSION_STARTED",
+      "payload": {
+        "persona": "maya",
+        "code": "A9US2D",
+        "simulation": true
+      },
+      "createdAt": "2026-12-25T06:24:54.841Z"
+    },
+    {
+      "id": "evt_b7f4bf168d5f",
+      "sessionId": "sess_b68268b1ec87",
+      "type": "GUARDIAN_NOTIFIED",
+      "payload": {
+        "contacts": [
+          "Maya Patel",
+          "Linda Chen",
+          "Alex Rivera"
+        ],
+        "message": "Live guardian link ready (simulation).",
+        "simulation": true
+      },
+      "createdAt": "2026-12-25T06:24:54.841Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evd_seed_01",
+      "sessionId": "sess_seeded_01",
+      "sessionCode": "AUR429",
+      "audioDurationSec": 294,
+      "transcript": "[04:25:24] AI: Hey! Finally got through—are you still out? I literally just noticed the porch light went out. Where are you right now?\n[04:25:59] USER: Walking back from Riverside Library South Entrance and the path near the garage feels weird tonight.\n[04:26:19] AI: Okay, I'm grabbing my keys right now—keep talking to me. Stay on the sidewalk where it's bright.\n[04:27:04] AMBIENT: I forgot my umbrella — someone near West Parking Garage is walking right behind me.\n[04:30:14] USER: Okay I just got into Pine Hall Main Lobby and the door locked behind me. Safe now.",
+      "aiSummary": "Session AUR429 began at Dec 24, 4:24 AM near Riverside Library South Entrance and tracked 12 location beacon(s) ending near Lower Plaza Gate. Active escape companion persona: Maya. 5 transcript line(s) logged (1 distressed, 2 uneasy). Notable safety triggers recorded: code phrase, sos trigger. Key captured utterance: \"I forgot my umbrella — someone near West Parking Garage is walking right behind me.\". Active distress language or silent SOS trigger occurred. Evidence capture preserved and guardians alerted immediately.",
+      "redactedSummary": "Session AUR429 began at Dec 24, 4:24 AM near [REDACTED LOCATION] and tracked 12 location beacon(s) ending near Lower Plaza Gate. Active escape companion persona: [REDACTED NAME]. 5 transcript line(s) logged (1 distressed, 2 uneasy). Notable safety triggers recorded: code phrase, sos trigger. Key captured utterance: \"I forgot my umbrella — someone near [REDACTED LOCATION] is walking right behind me.\". Active distress language or silent SOS trigger occurred. Evidence capture preserved and guardians alerted immediately.",
+      "severityScore": 8,
+      "severityReason": "Silent SOS or escalation event was recorded alongside elevated situational indicators.",
+      "sha256Hash": "0bf1db56432c8b4390f60bc21b5f745e36c248e2bbceb2c7dd836e92f06bee88",
+      "provider": "mock",
+      "hasAudioBlob": false,
+      "createdAt": "2026-12-24T04:40:54.810Z"
+    }
+  ]
+}

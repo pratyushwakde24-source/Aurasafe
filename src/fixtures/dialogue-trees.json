@@ -1,0 +1,440 @@
+{
+  "maya": {
+    "opener": {
+      "line": "Hey! Finally got through—are you still out? I literally just noticed the porch light went out and I can't get the deadbolt to latch. Where are you right now?",
+      "tone": "warm",
+      "stage": 1,
+      "quickReplies": ["Walking past the library", "In a weird rideshare", "Leaving a bad date", "Someone is following me"]
+    },
+    "silenceFallback": {
+      "line": "Hey—you still there? Talk to me, even just a yes or no. I'm keeping the line open.",
+      "tone": "protective",
+      "stage": 3,
+      "quickReplies": ["Yeah I'm here", "Can't really talk", "Walk faster with me", "I forgot my umbrella"]
+    },
+    "nodes": [
+      {
+        "id": "maya_distress",
+        "priority": 100,
+        "keywords": ["following", "followed", "help", "scared", "stop", "behind me", "chasing", "leave me alone", "umbrella", "not safe"],
+        "line": "Okay okay listen to me—don't hang up. Keep walking toward the lit main street. I'm grabbing my keys and sharing your live pin right now. I'm coming to get you, stay on the line with me.",
+        "tone": "urgent",
+        "shouldEscalate": true,
+        "stage": 5,
+        "quickReplies": ["I'm near the crosswalk", "Heading to the lobby", "Trigger Silent SOS", "Okay stay on the line"]
+      },
+      {
+        "id": "maya_rideshare",
+        "priority": 90,
+        "keywords": ["uber", "lyft", "rideshare", "car", "driver", "wrong turn", "missed stop", "taxi"],
+        "line": "Mm-hm, wait—did he take a weird turn? No, stay on speaker. Read me the street sign right outside your window so I can track you. I'm walking down to the corner to meet your car right now.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["We're near West Mall", "He keeps ignoring me", "Getting out at the corner", "I'm almost there"]
+      },
+      {
+        "id": "maya_bad_date",
+        "priority": 88,
+        "keywords": ["date", "awkward", "bar", "restaurant", "won't leave", "weird vibe", "uncomfortable", "creepy"],
+        "line": "Oh my god, I am SO glad I called you! Listen, our radiator literally just started leaking and the landlord says someone has to be here in ten minutes. Grab your coat and tell them you have to bolt—I'm coming to get you.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Okay I'm grabbing my bag", "Walking to the door now", "He's trying to walk me out", "See you in five"]
+      },
+      {
+        "id": "maya_walking",
+        "priority": 80,
+        "keywords": ["walking", "library", "quad", "street", "outside", "park", "campus", "footpath", "dark"],
+        "line": "Okay, I'm grabbing my keys right now—keep talking to me. Are you near the lampposts by the main walkway? Stay on the sidewalk where it's bright.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Yeah near the lampposts", "Heading toward the dorm", "Someone is walking close", "I'm speeding up"]
+      },
+      {
+        "id": "maya_garage",
+        "priority": 82,
+        "keywords": ["garage", "parking", "lot", "stairs", "elevator", "basement"],
+        "line": "Ugh I hate that garage at night. Stay right by the exit ramp—don't cut through the empty rows. Tell me what level you're on, I'm already putting my shoes on to come get you.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Level 1 near the gate", "Almost at the crosswalk", "I hear footsteps", "Stay on the line"]
+      },
+      {
+        "id": "maya_cant_talk",
+        "priority": 85,
+        "keywords": ["can't talk", "quiet", "whisper", "shh", "busy", "people around"],
+        "line": "Mm-hm, totally fine—just cough or tap once for yes. I'm coming to get you at the main corner in five minutes. Stay on the line so they hear my voice.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Yes", "Almost at the corner", "I forgot my umbrella", "I'm heading inside"]
+      },
+      {
+        "id": "maya_alone",
+        "priority": 70,
+        "keywords": ["alone", "nobody", "empty", "quiet", "sketchy", "nervous"],
+        "line": "Okay okay, I'm right here with you. Walk briskly and act like I'm waiting two blocks ahead with the car running. What's the nearest building you can see?",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Science Hall is on my left", "Near the bus stop shelter", "I see the lobby ahead", "Please stay on the phone"]
+      },
+      {
+        "id": "maya_crosswalk",
+        "priority": 75,
+        "keywords": ["crosswalk", "corner", "intersection", "bus stop", "market", "store"],
+        "line": "Perfect, stay right under the awning or streetlight where cameras can see you. I'm literally two minutes out—I'm coming to get you, just keep watching the road.",
+        "tone": "reassuring",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Okay I see the awning", "Going inside the market", "I'm near the lobby now", "Thanks Maya"]
+      },
+      {
+        "id": "maya_battery",
+        "priority": 65,
+        "keywords": ["battery", "dying", "percent", "charger", "phone"],
+        "line": "Wait, don't worry about your battery—turn your screen brightness all the way down and stay talking to me. I already saved your last pin and I'm heading your way.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Brightness is down", "Almost at the dorm gate", "I'm going inside now", "Stay with me"]
+      },
+      {
+        "id": "maya_yes_ok",
+        "priority": 50,
+        "keywords": ["yeah", "yes", "okay", "ok", "mm-hm", "alright", "fine", "here"],
+        "line": "Okay good, I hear you. Hey—don't forget you left your spare keys on the counter and I need you back asap. How many minutes away are you? I'm coming to get you at the gate.",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Maybe five minutes", "Walking past Science Hall", "I can see the gate", "Actually I feel uneasy"]
+      },
+      {
+        "id": "maya_safe",
+        "priority": 60,
+        "keywords": ["inside", "lobby", "dorm", "home", "locked", "safe", "arrived", "security"],
+        "line": "Oh thank goodness. Is the door latched behind you? Take a breath—I'm putting the kettle on and I'm keeping this line open until you're upstairs.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Door is locked", "Going up to my room", "I'm safe now", "End call"]
+      },
+      {
+        "id": "maya_default_early",
+        "priority": 10,
+        "keywords": [],
+        "line": "Mm-hm, okay okay I hear you. Hey, make sure you cut through the main lighted path—don't take the shortcut tonight. Tell me the cross street you're passing.",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Walking past the library", "Near the bus stop", "Someone is nearby", "Heading to the lobby"]
+      },
+      {
+        "id": "maya_default_late",
+        "priority": 10,
+        "keywords": [],
+        "line": "I'm literally grabbing my jacket right now and heading straight toward you. Stay on the line with me—I'm coming to get you, don't hang up until you see me.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Staying on the line", "I see the lobby lights", "I'm almost inside", "I'm safe now"]
+      }
+    ]
+  },
+  "linda": {
+    "opener": {
+      "line": "Sweetheart, hi—sorry to call so late, your dad and I just got back and the house alarm keeps chirping. Where are you right now? Tell me what street you're on.",
+      "tone": "warm",
+      "stage": 1,
+      "quickReplies": ["Walking back from studying", "In a rideshare right now", "Leaving dinner early", "I feel really uneasy"]
+    },
+    "silenceFallback": {
+      "line": "Honey? Are you still with me? Just say 'uh-huh' so I know you hear Mom.",
+      "tone": "protective",
+      "stage": 3,
+      "quickReplies": ["Uh-huh I'm here", "Walking quickly", "I forgot my umbrella", "Stay on the phone Mom"]
+    },
+    "nodes": [
+      {
+        "id": "linda_distress",
+        "priority": 100,
+        "keywords": ["following", "followed", "help", "scared", "stop", "behind me", "chasing", "leave me alone", "umbrella", "not safe"],
+        "line": "Honey, listen to Mom—keep your voice steady and walk straight toward the nearest bright doorway or storefront. Your location is live with us right now. I'm coming to get you, stay on the line and don't hang up.",
+        "tone": "urgent",
+        "shouldEscalate": true,
+        "stage": 5,
+        "quickReplies": ["Going to a bright lobby", "Near the crosswalk", "Trigger Silent SOS", "Okay Mom stay on"]
+      },
+      {
+        "id": "linda_rideshare",
+        "priority": 90,
+        "keywords": ["uber", "lyft", "rideshare", "car", "driver", "wrong turn", "missed stop"],
+        "line": "Sweetheart, put me on speaker. Oh, hello driver—we're waiting right on the curb for you! Honey, read me the exact street sign you just passed, I'm coming down to meet the car.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Passing West Mall", "Pulling up to the corner", "The driver feels sketchy", "Almost there"]
+      },
+      {
+        "id": "linda_bad_date",
+        "priority": 88,
+        "keywords": ["date", "awkward", "bar", "restaurant", "won't leave", "weird", "uncomfortable"],
+        "line": "Oh honey, I'm so sorry to interrupt—your uncle just locked himself out and needs the spare key immediately. Stand up, say goodnight nicely, and step right out to the main sidewalk where I'm pulling up.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Stepping outside now", "Getting my coat", "They're following me out", "Almost out the door"]
+      },
+      {
+        "id": "linda_walking",
+        "priority": 80,
+        "keywords": ["walking", "library", "quad", "street", "outside", "campus", "dark"],
+        "line": "Good, sweetheart—keep your head up and stay under the streetlamps. Tell me what you're passing right now, I want to picture exactly where you are.",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Passing the fountain plaza", "Walking past Science Hall", "Heading to the dorm", "It's pretty quiet out"]
+      },
+      {
+        "id": "linda_garage",
+        "priority": 82,
+        "keywords": ["garage", "parking", "lot", "stairs", "elevator"],
+        "line": "Honey, take the main lit exit, never the back stairwell. Keep talking to me until you're out on the street—I'm grabbing my purse and coming to get you.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Out of the garage now", "Heading toward the lobby", "Still near level 1", "Stay on the line"]
+      },
+      {
+        "id": "linda_cant_talk",
+        "priority": 85,
+        "keywords": ["can't talk", "quiet", "whisper", "people around"],
+        "line": "That's alright, sweetheart, I'll do the talking. Just listen—I'm double-parked right by the main entrance. I'm coming to get you in four minutes, keep the line open.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Okay", "Near the entrance", "I forgot my umbrella", "Going inside now"]
+      },
+      {
+        "id": "linda_alone",
+        "priority": 70,
+        "keywords": ["alone", "nobody", "empty", "quiet", "nervous", "uneasy"],
+        "line": "You're not alone, Mom is right here in your ear. Keep a steady pace and head toward the blue light callbox or main lobby. Tell me how close you are.",
+        "tone": "reassuring",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Near the bus stop", "See the blue light box", "Walking fast", "Almost at the porch"]
+      },
+      {
+        "id": "linda_crosswalk",
+        "priority": 75,
+        "keywords": ["crosswalk", "corner", "intersection", "bus stop", "market"],
+        "line": "Stay where the streetlights hit the sidewalk, sweetheart. I'm practically around the block—I'm coming to get you, just keep watching the lights.",
+        "tone": "reassuring",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Under the streetlight", "Walking into the lobby", "I'm almost there", "Thanks Mom"]
+      },
+      {
+        "id": "linda_battery",
+        "priority": 65,
+        "keywords": ["battery", "dying", "percent", "phone"],
+        "line": "Okay honey, dim your screen so it lasts—I have your map pin open right in front of me. Just keep talking until you're inside the locked door.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Screen is dimmed", "Almost inside", "Going to the lobby", "Okay Mom"]
+      },
+      {
+        "id": "linda_yes_ok",
+        "priority": 50,
+        "keywords": ["yeah", "yes", "okay", "ok", "alright", "fine", "here", "uh-huh"],
+        "line": "Good, sweetheart. Keep walking steadily—your dad is ready to unlock the front door and I'm coming to get you if you'd rather not walk the last stretch.",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Almost at the door", "Please stay on the line", "I'm crossing Cedar St", "Actually someone is close"]
+      },
+      {
+        "id": "linda_safe",
+        "priority": 60,
+        "keywords": ["inside", "lobby", "dorm", "home", "locked", "safe", "arrived"],
+        "line": "Oh thank goodness, honey. Lock the deadbolt and take a deep breath for me. I'm so proud of you for calling right away—tell me once you're settled in.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Locked inside now", "Feeling much calmer", "Thank you Mom", "End call"]
+      },
+      {
+        "id": "linda_default_early",
+        "priority": 10,
+        "keywords": [],
+        "line": "Mm-hm, I hear you sweetheart. Stay on the well-lit path and tell Mom the name of the next building you walk past.",
+        "tone": "warm",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Passing Science Hall", "Near the crosswalk", "I'm feeling uneasy", "Almost inside"]
+      },
+      {
+        "id": "linda_default_late",
+        "priority": 10,
+        "keywords": [],
+        "line": "I have my keys in my hand and I'm coming to get you right now. Stay on the line with Mom until your hand is on the front door.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Staying on the line", "I see the front door", "I'm safe inside", "End call"]
+      }
+    ]
+  },
+  "alex": {
+    "opener": {
+      "line": "Hey babe, I'm pulling out of the lot now—did you get held up? I grabbed your jacket since it's freezing out. Where are you standing right now?",
+      "tone": "calm",
+      "stage": 1,
+      "quickReplies": ["Walking past the library", "Rideshare feels weird", "Stuck in an awkward date", "I think someone's following me"]
+    },
+    "silenceFallback": {
+      "line": "Hey, still there? Just breathe—say 'yeah' if you can hear me. I've got eyes on your pin.",
+      "tone": "protective",
+      "stage": 3,
+      "quickReplies": ["Yeah still here", "Can't really talk", "Almost at the lobby", "I forgot my umbrella"]
+    },
+    "nodes": [
+      {
+        "id": "alex_distress",
+        "priority": 100,
+        "keywords": ["following", "followed", "help", "scared", "stop", "behind me", "chasing", "leave me alone", "umbrella", "not safe"],
+        "line": "Okay, stay calm and keep moving toward people and lights—I've got you. I just pulled onto the main avenue and I'm coming to get you right now. Stay on the line with me, do not hang up.",
+        "tone": "urgent",
+        "shouldEscalate": true,
+        "stage": 5,
+        "quickReplies": ["Heading to the bright lobby", "At the crosswalk", "Trigger Silent SOS", "Stay on the line Alex"]
+      },
+      {
+        "id": "alex_rideshare",
+        "priority": 90,
+        "keywords": ["uber", "lyft", "rideshare", "car", "driver", "wrong turn", "missed stop"],
+        "line": "Hold on, turn up the volume—hey, you're dropping off right at the corner by me, I'm standing under the streetlight in the dark jacket. Babe, tell me the cross street you're passing right now.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Passing Bancroft", "We're stopping at the corner", "I'm stepping out now", "Almost home"]
+      },
+      {
+        "id": "alex_bad_date",
+        "priority": 88,
+        "keywords": ["date", "awkward", "bar", "restaurant", "won't leave", "weird", "uncomfortable"],
+        "line": "Say no more—I'm literally parked outside with the hazards on and my dog threw up in the hallway. Tell them you have an emergency and walk straight out the front door. I'm coming to get you.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Walking to the front door", "Paying and leaving", "They're walking behind me", "See you outside"]
+      },
+      {
+        "id": "alex_walking",
+        "priority": 80,
+        "keywords": ["walking", "library", "quad", "street", "outside", "campus", "dark"],
+        "line": "Okay, keep a steady pace along the main lamps. Don't cut through the side alley tonight—tell me when you hit the next intersection so I can meet you halfway.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Crossing the quad now", "Near the bus stop", "Someone's behind me", "Almost to the garage"]
+      },
+      {
+        "id": "alex_garage",
+        "priority": 82,
+        "keywords": ["garage", "parking", "lot", "stairs", "elevator"],
+        "line": "Stay out in the open lane near the pay booth—don't walk past parked vans. I'm heading straight to the West entrance to come get you, keep talking to me.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Walking toward the booth", "Exited the garage", "I'm speeding up", "Stay with me"]
+      },
+      {
+        "id": "alex_cant_talk",
+        "priority": 85,
+        "keywords": ["can't talk", "quiet", "whisper", "people around"],
+        "line": "Got it, don't say a word—just keep me on. I'm coming to get you at the main gate in three minutes. Just tap the screen once if you need me to hit SOS.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Almost at the gate", "Okay", "I forgot my umbrella", "Inside now"]
+      },
+      {
+        "id": "alex_alone",
+        "priority": 70,
+        "keywords": ["alone", "nobody", "empty", "quiet", "nervous", "uneasy"],
+        "line": "Mm-hm, I hear you. Keep me on speaker—sometimes just hearing another voice right there changes the whole energy. What's the nearest bright spot you see?",
+        "tone": "reassuring",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Corner market awning", "Pine Hall lobby", "Blue light callbox", "Keep talking to me"]
+      },
+      {
+        "id": "alex_crosswalk",
+        "priority": 75,
+        "keywords": ["crosswalk", "corner", "intersection", "bus stop", "market"],
+        "line": "Nice, stay right there in the light. I'm coming to get you—I'm literally turning the corner right now, keep watching for my headlights.",
+        "tone": "reassuring",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Staying in the light", "Going inside the lobby", "Almost safe", "Thanks Alex"]
+      },
+      {
+        "id": "alex_battery",
+        "priority": 65,
+        "keywords": ["battery", "dying", "percent", "phone"],
+        "line": "Drop your brightness low so we keep audio. Your last GPS pin is already synced with me and I'm moving your direction now.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 4,
+        "quickReplies": ["Done", "Heading to the lobby", "Stay on", "Okay"]
+      },
+      {
+        "id": "alex_yes_ok",
+        "priority": 50,
+        "keywords": ["yeah", "yes", "okay", "ok", "alright", "fine", "here"],
+        "line": "Cool, good. Keep going toward the residence courtyard—I'm grabbing the car keys and coming to get you if you want a pickup on the last block.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 3,
+        "quickReplies": ["Yeah pick me up at the gate", "I can see the courtyard", "Actually feels sketchy", "I'm fine now"]
+      },
+      {
+        "id": "alex_safe",
+        "priority": 60,
+        "keywords": ["inside", "lobby", "dorm", "home", "locked", "safe", "arrived"],
+        "line": "Awesome, breathe out. Make sure the lobby door clicked shut behind you. I'm staying on until you drop your keys on the table.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Door clicked shut", "Safe upstairs", "Thanks for being there", "End call"]
+      },
+      {
+        "id": "alex_default_early",
+        "priority": 10,
+        "keywords": [],
+        "line": "Okay okay, keep walking under the lamps and tell me the landmark closest to you right now.",
+        "tone": "calm",
+        "shouldEscalate": false,
+        "stage": 2,
+        "quickReplies": ["Past Memorial Steps", "Near Science Hall", "Feeling uneasy", "Almost inside"]
+      },
+      {
+        "id": "alex_default_late",
+        "priority": 10,
+        "keywords": [],
+        "line": "I'm on the way right now—I'm coming to get you, stay on the line with me until you're behind a locked door.",
+        "tone": "protective",
+        "shouldEscalate": false,
+        "stage": 5,
+        "quickReplies": ["Staying on the line", "I'm at the door", "Safe inside", "End call"]
+      }
+    ]
+  }
+}
